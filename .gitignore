@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/uploaded_datasets/
+backend/trained_models/
+backend/test_trainer_output/
+*.log
+
+backend/colab_jobs/
+
+# Local training progress and temporary files
+backend/colab_progress/
+backend/colab_jobs/
+backend/*.backup
+backend/training_log.txt
+frontend/src/*.backup

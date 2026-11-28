@@ -1,0 +1,9 @@
+{
+    "dataset": "customer_support_test.csv",
+    "model": "Qwen/Qwen2.5-0.5B",
+    "method": "LoRA",
+    "epochs": 5,
+    "learning_rate": 0.0002,
+    "batch_size": 2,
+    "lora_rank": 8
+}
