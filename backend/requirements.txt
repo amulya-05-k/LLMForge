@@ -1,0 +1,12 @@
+
+
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pandas
+transformers
+peft
+torch
+accelerate
+safetensors
