@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
-const API_URL = "https://hydraulic-karen-cleanup-gray.trycloudflare.com";
+const API_URL = "https://hurricane-distributed-attacks-registry.trycloudflare.com";
 
 function App() {
   // ==========================================
