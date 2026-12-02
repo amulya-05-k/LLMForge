@@ -1548,6 +1548,28 @@ def evaluate_models():
                         prediction = prediction.split(
                             "###", 1
                         )[0].strip()
+                        record_f1 = calculate_token_f1(
+                        reference,
+                        prediction
+                    )
+                    
+                    normalized_reference = " ".join(
+                        reference.lower().split()
+                    )
+                    
+                    normalized_prediction = " ".join(
+                        prediction.lower().split()
+                    )
+                    
+                    record_results.append({
+                        "instruction": question,
+                        "expected_response": reference,
+                        "generated_response": prediction,
+                        "exact_match": (
+                            normalized_reference == normalized_prediction
+                        ),
+                        "token_f1": round(record_f1, 4)
+                    })
 
                     if not prediction:
                         failed_records += 1
