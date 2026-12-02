@@ -1434,7 +1434,7 @@ def evaluate_models():
         test_df = test_df[
             (test_df["instruction"] != "")
             & (test_df["response"] != "")
-        ]
+        ].head(20).copy()
 
         if len(test_df) == 0:
             return {
