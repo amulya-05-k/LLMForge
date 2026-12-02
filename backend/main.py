@@ -1628,22 +1628,22 @@ def evaluate_models():
                     f"No records were evaluated for {model_key}."
                 )
 
+            
             evaluation_results["models"][model_key] = {
-                "evaluated_records": evaluated_records,
-                "failed_records": failed_records,
-                "exact_match_accuracy": round(
-                    exact_matches / evaluated_records,
-                    4
-                ),
-                "token_f1": round(
-                    sum(token_f1_scores) / evaluated_records,
-                    4
-                ),
-                "rouge_l_f1": round(
-                    sum(rouge_l_scores) / evaluated_records,
-                    4
-                )
-            }
+            "evaluated_records": evaluated_records,
+            "failed_records": failed_records,
+            "exact_match_accuracy": round(
+                exact_matches / evaluated_records, 4
+            ),
+            "token_f1": round(
+                sum(token_f1_scores) / evaluated_records, 4
+            ),
+            "rouge_l_f1": round(
+                sum(rouge_l_scores) / evaluated_records, 4
+            ),
+            "results": record_results
+        }
+            
 
             print(
                 "Completed evaluation:",
