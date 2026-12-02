@@ -1481,6 +1481,7 @@ def evaluate_models():
 
             exact_matches = 0
             token_f1_scores = []
+            record_results = []
             rouge_l_scores = []
             failed_records = 0
 
