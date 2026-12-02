@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
-const API_URL = "https://networks-thou-airfare-pool.trycloudflare.com";
+const API_URL = "https://sixteen-giant-referee.ngrok-free.dev";
 
 function App() {
   // ==========================================
