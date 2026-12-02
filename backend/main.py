@@ -1663,10 +1663,10 @@ def evaluate_models():
             "results": record_results
         })   
 
-            print(
-                "Completed evaluation:",
-                model_key
-            )
+        print(
+            "Completed evaluation:",
+            model_key
+        )
 
         # ----------------------------------
         # SAVE EVALUATION RESULTS
