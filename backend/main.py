@@ -1643,7 +1643,25 @@ def evaluate_models():
             ),
             "results": record_results
         }
-            
+        evaluation_results.update({
+            "model": "Qwen2.5-0.5B",
+            "method": "LoRA",
+            "dataset": "customer_support_test.csv",
+            "total_records": evaluated_records,
+            "exact_match_accuracy": round(
+                exact_matches / evaluated_records, 4
+            ),
+            "average_token_f1": round(
+                sum(token_f1_scores) / evaluated_records, 4
+            ),
+            "average_generated_words": round(
+                sum(
+                    len(item["generated_response"].split())
+                    for item in record_results
+                ) / len(record_results), 2
+            ) if record_results else 0,
+            "results": record_results
+        })   
 
             print(
                 "Completed evaluation:",
