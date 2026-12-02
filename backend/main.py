@@ -1561,15 +1561,7 @@ def evaluate_models():
                         prediction.lower().split()
                     )
                     
-                    record_results.append({
-                        "instruction": question,
-                        "expected_response": reference,
-                        "generated_response": prediction,
-                        "exact_match": (
-                            normalized_reference == normalized_prediction
-                        ),
-                        "token_f1": round(record_f1, 4)
-                    })
+                    
 
                     if not prediction:
                         failed_records += 1
@@ -1586,12 +1578,22 @@ def evaluate_models():
                     if normalized_reference == normalized_prediction:
                         exact_matches += 1
 
-                    token_f1_scores.append(
-                        calculate_token_f1(
-                            reference,
-                            prediction
-                        )
+                    record_f1 = calculate_token_f1(
+                        reference,
+                        prediction
                     )
+                    
+                    token_f1_scores.append(record_f1)
+                    
+                    record_results.append({
+                        "instruction": question,
+                        "expected_response": reference,
+                        "generated_response": prediction,
+                        "exact_match": (
+                            normalized_reference == normalized_prediction
+                        ),
+                        "token_f1": round(record_f1, 4)
+                    })
 
                     rouge_l_scores.append(
                         calculate_rouge_l(
